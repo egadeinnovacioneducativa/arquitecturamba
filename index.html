@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura Curricular MBA: Innovación y Benchmarking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Estilos base y tipografía */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB; /* Warm neutral background */
+            color: #1F2937;
+        }
+        
+        /* Contenedor estricto para las gráficas - Requisito Crítico */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Evita que crezca desproporcionadamente */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+            background: #ffffff;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Utilidades UI interactivas */
+        .tab-btn.active {
+            border-bottom: 2px solid #0F766E; /* Teal accent */
+            color: #0F766E;
+            font-weight: 600;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Chosen Palette: Warm Neutrals with Teal/Slate Accents -->
+<!-- Application Structure Plan: The SPA is structured as a strategic consultant's interactive presentation. It opens with an Executive Summary (challenging the premise), followed by Strategic Pillars (cards), an interactive global Benchmarking Database (table with filters for regional comparison), an interactive Student Journey timeline (tabs), and concludes with Implementation and Impact (Chart.js visualization). This logical flow moves from high-level strategy to concrete market data, then to student experience, and finally to execution metrics. -->
+<!-- Visualization & Content Choices: 
+  1. Strategic Pillars -> Goal: Organize/Inform -> Method: CSS Grid Cards -> Interaction: Hover effects -> Justification: Breaks down complex strategy into digestible chunks. NO SVG.
+  2. Benchmarking Data -> Goal: Compare/Organize -> Method: Interactive HTML Table -> Interaction: Dropdown Filtering by Region -> Justification: Allows user to sift through extensive data easily without leaving the page. NO SVG.
+  3. Student Journey -> Goal: Organize/Flow -> Method: Interactive Tabs -> Interaction: Click to reveal phase details -> Justification: Presents a chronological process without overwhelming text. NO SVG.
+  4. Impact Check -> Goal: Compare/Show Relationships -> Method: Radar Chart (Chart.js) -> Interaction: Hover for tooltips -> Justification: Visually contrasts traditional vs disruptive MBA models across multiple KPIs simultaneously. NO SVG. 
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navegación Sticky -->
+    <nav class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-teal-800">🏛️ LXD Strategy Lab</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#summary" class="text-gray-600 hover:text-teal-700 transition">Resumen Ejecutivo</a>
+                    <a href="#pillars" class="text-gray-600 hover:text-teal-700 transition">Pilares Estratégicos</a>
+                    <a href="#benchmarking" class="text-gray-600 hover:text-teal-700 transition">Benchmarking</a>
+                    <a href="#journey" class="text-gray-600 hover:text-teal-700 transition">Student Journey</a>
+                    <a href="#roadmap" class="text-gray-600 hover:text-teal-700 transition">Roadmap & Impacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-20">
+
+        <!-- 1. Executive Summary -->
+        <section id="summary" class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Arquitectura Curricular de Nueva Generación para Programas MBA</h1>
+            <h2 class="text-xl text-teal-700 font-semibold mb-6">Executive Summary & Pensamiento Crítico</h2>
+            <div class="prose max-w-none text-gray-700 space-y-4">
+                <p>En mi rol de consultora en diseño instruccional, he analizado tu petición de realizar un benchmarking global. <strong>El Pensamiento Crítico exige cuestionar la premisa base:</strong> Si bien mapear la oferta actual de MBAs online (formatos líquidos, asincrónicos, inmersivos) es útil, replicar estas prácticas nos mantiene en el "océano rojo". La verdadera disrupción para una institución líder (como EGADE) no está en emular el formato online, sino en <em>reimaginar la temporalidad y la ontología del aprendizaje</em>.</p>
+                <p><strong>La propuesta de valor disruptiva:</strong> Debemos dejar de diseñar "programas de 2 años" para diseñar "Ecosistemas de Aprendizaje Continuo (Lifelong Learning Hubs)" potenciados por IA. El alumno no solo "toma cursos", sino que entrena a su propio "Gemelo Digital Cognitivo" (un LLM entrenado con sus casos, decisiones financieras y frameworks) que le servirá de consultor de por vida.</p>
+                <p>A continuación, desglosamos los pilares, los datos duros del mercado internacional y una propuesta táctica de implementación.</p>
+            </div>
+        </section>
+
+        <!-- 2. Strategic Pillars -->
+        <section id="pillars">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Strategic Pillars</h2>
+                <p class="text-gray-600 mt-2">Ejes de innovación para el diseño curricular y experimentación de pilotos, diseñados para generar un impacto medible y reconocimiento internacional.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-teal-500 hover:shadow-md transition">
+                    <div class="text-3xl mb-4">🤖</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">GenAI como Socio Cognitivo</h3>
+                    <p class="text-sm text-gray-600">Integrar IA no solo para eficiencia, sino como un provocador socrático en el diseño instruccional. Simuladores de liderazgo donde el alumno negocia contra agentes autónomos.</p>
+                </div>
+                <!-- Pillar 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-blue-500 hover:shadow-md transition">
+                    <div class="text-3xl mb-4">🧩</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Arquitectura Stackable & Líquida</h3>
+                    <p class="text-sm text-gray-600">Microcredenciales apilables que responden ágilmente a señales del mercado (Future of Work). Permite a los alumnos armar su MBA on-demand como un playlist de Spotify.</p>
+                </div>
+                <!-- Pillar 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-purple-500 hover:shadow-md transition">
+                    <div class="text-3xl mb-4">🌐</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Inmersión y Spatial Networking</h3>
+                    <p class="text-sm text-gray-600">Superar el "Zoom fatigue" creando hubs de networking en entornos 3D/VR para análisis de casos globales, fomentando conexiones emocionales reales a distancia.</p>
+                </div>
+                <!-- Pillar 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-orange-500 hover:shadow-md transition">
+                    <div class="text-3xl mb-4">🔬</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Experiential Impact Labs</h3>
+                    <p class="text-sm text-gray-600">Laboratorios de consultoría integrados en el currículum con live-data de empresas reales. Genera investigación aplicada (SoTL) publicable en concursos internacionales.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Benchmarking Interactivo -->
+        <section id="benchmarking" class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+            <div class="mb-6 flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900">Benchmarking Global MBA Online</h2>
+                    <p class="text-gray-600 mt-2">Exploración de la competencia internacional para identificar disrupciones en la experiencia del alumno. Utiliza el filtro para navegar por regiones.</p>
+                </div>
+                <div>
+                    <label for="regionFilter" class="block text-sm font-medium text-gray-700 mb-1">Filtrar por Región:</label>
+                    <select id="regionFilter" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm p-2 border">
+                        <option value="Todos">Todas las Regiones</option>
+                        <option value="USA">USA & Canadá</option>
+                        <option value="Europa">Europa</option>
+                        <option value="Asia/Australia">Asia & Australia</option>
+                        <option value="LatAm">Latinoamérica</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200 text-sm">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Región/País</th>
+                            <th scope="col" class="px-6 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Universidad / Programa</th>
+                            <th scope="col" class="px-6 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Ventaja Competitiva & Formato</th>
+                            <th scope="col" class="px-6 py-3 text-left font-medium text-gray-500 uppercase tracking-wider">Innovaciones en la Experiencia (Journey)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="benchmarkingTableBody" class="bg-white divide-y divide-gray-200">
+                        <!-- Data will be populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. Innovando el Student Journey -->
+        <section id="journey" class="bg-teal-900 text-white rounded-2xl p-8 shadow-lg">
+            <h2 class="text-3xl font-bold mb-2">Reimaginando el Journey del Alumno Online</h2>
+            <p class="text-teal-100 mb-8">Propuestas de innovación derivadas del benchmarking y metodologías LXD para implementar en pilotos inmediatos.</p>
+
+            <!-- Tabs -->
+            <div class="flex space-x-1 border-b border-teal-700 mb-6 overflow-x-auto">
+                <button onclick="openTab('tab-onboard')" id="btn-onboard" class="tab-btn active px-4 py-2 hover:bg-teal-800 rounded-t-lg transition whitespace-nowrap">1. Onboarding & Diagnóstico</button>
+                <button onclick="openTab('tab-core')" id="btn-core" class="tab-btn px-4 py-2 hover:bg-teal-800 rounded-t-lg transition text-teal-300 whitespace-nowrap">2. Core & Active Learning</button>
+                <button onclick="openTab('tab-social')" id="btn-social" class="tab-btn px-4 py-2 hover:bg-teal-800 rounded-t-lg transition text-teal-300 whitespace-nowrap">3. Social Networking</button>
+                <button onclick="openTab('tab-capstone')" id="btn-capstone" class="tab-btn px-4 py-2 hover:bg-teal-800 rounded-t-lg transition text-teal-300 whitespace-nowrap">4. Capstone & Lifelong</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="tab-onboard" class="tab-content block animate-fade-in">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-teal-300 mb-3">Idea Piloto: Diagnóstico Cognitivo y "Skills Wallet"</h3>
+                        <p class="mb-4"><strong>El Problema:</strong> El onboarding suele ser burocrático. Los alumnos entran con habilidades asimétricas.</p>
+                        <p><strong>La Innovación LXD:</strong> En lugar de cursos propedéuticos aburridos, implementar un "Escape Room" financiero/estratégico asincrónico. La GenAI evalúa las decisiones del alumno en tiempo real y construye su "Skills Wallet" (blockchain-based) inicial, personalizando las lecturas del primer trimestre.</p>
+                    </div>
+                    <div class="bg-teal-800 p-4 rounded-lg">
+                        <span class="text-xs uppercase tracking-wide text-teal-400 font-bold">Referencia Mercado</span>
+                        <p class="mt-2 italic">Similar a las admisiones gamificadas de Quantic, pero enfocado al diagnóstico de ruta de aprendizaje personalizado.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-core" class="tab-content hidden animate-fade-in">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-teal-300 mb-3">Idea Piloto: "Binge-Learning" & Socio Socrático AI</h3>
+                        <p class="mb-4"><strong>El Problema:</strong> Clases de Zoom de 2 horas causan fatiga y baja retención (passive learning).</p>
+                        <p><strong>La Innovación LXD:</strong> Formato "Masterclass" estilo Netflix (cápsulas de 10 min alto impacto visual) seguidas inmediatamente por un reto en un simulador donde un "AI Socratic Tutor" (personalizado con la voz/estilo del profesor titular) reta las decisiones del alumno. El profesor humano se reserva para sesiones sincrónicas exclusivas de alto nivel (debate de dilemas éticos, no transmisión de conocimiento).</p>
+                    </div>
+                    <div class="bg-teal-800 p-4 rounded-lg">
+                        <span class="text-xs uppercase tracking-wide text-teal-400 font-bold">Referencia Mercado</span>
+                        <p class="mt-2 italic">Imperial College "The Hub" y metodologías de Aula Invertida Extremas impulsadas por LLMs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-social" class="tab-content hidden animate-fade-in">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-teal-300 mb-3">Idea Piloto: "Phygital" Hubs y Casos Multijugador</h3>
+                        <p class="mb-4"><strong>El Problema:</strong> El networking online se siente artificial; los foros de discusión están muertos.</p>
+                        <p><strong>La Innovación LXD:</strong> Reemplazar el foro de discusión tradicional por la resolución de "Casos Multijugador Asincrónicos". Se presenta un dashboard de una empresa en crisis. Cada alumno de un equipo de 4 asume un rol (CFO, CEO, CMO, CHRO). Tienen que dejar notas de voz y tomar decisiones en el dashboard. El simulador calcula el resultado el viernes. Elementos VR opcionales para celebraciones/presentaciones finales.</p>
+                    </div>
+                    <div class="bg-teal-800 p-4 rounded-lg">
+                        <span class="text-xs uppercase tracking-wide text-teal-400 font-bold">Referencia Mercado</span>
+                        <p class="mt-2 italic">El Liquid Learning de IE Business School y las inmersiones de AGSM.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-capstone" class="tab-content hidden animate-fade-in">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-teal-300 mb-3">Idea Piloto: "Corporate Venture Sandbox"</h3>
+                        <p class="mb-4"><strong>El Problema:</strong> Tesis o proyectos finales que terminan en un cajón virtual sin impacto real.</p>
+                        <p><strong>La Innovación LXD:</strong> Alianzas con startups o corporativos (Ej. empresas locales de México/LatAm). Los alumnos online acceden a un entorno de datos anonimizados de la empresa y actúan como "Shadow Board". Sus recomendaciones compiten y las mejores son implementadas por la empresa real. Esto se documenta y se lleva a concursos como QS Reimagine Education.</p>
+                    </div>
+                    <div class="bg-teal-800 p-4 rounded-lg">
+                        <span class="text-xs uppercase tracking-wide text-teal-400 font-bold">Referencia Mercado</span>
+                        <p class="mt-2 italic">Kelley AGILE program y Wharton Interactive.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Roadmap & Impact Check -->
+        <section id="roadmap" class="grid lg:grid-cols-2 gap-12">
+            <!-- Roadmap -->
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Roadmap de Implementación</h2>
+                <div class="relative border-l-2 border-teal-200 pl-6 space-y-8">
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-1 bg-teal-500 w-4 h-4 rounded-full border-4 border-white"></div>
+                        <h3 class="font-bold text-lg text-gray-900">Q1-Q2: Exploración & "Micro-Pilotos"</h3>
+                        <p class="text-sm text-gray-600 mt-1">Identificar profesores campeones. Piloto: Integrar un agente GenAI socrático en un solo curso electivo para medir adopción tecnológica sin afectar acreditaciones mayores.</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-1 bg-gray-300 w-4 h-4 rounded-full border-4 border-white"></div>
+                        <h3 class="font-bold text-lg text-gray-900">Q3-Q4: Arquitectura Stackable</h3>
+                        <p class="text-sm text-gray-600 mt-1">Rediseño curricular del tronco común hacia cápsulas de microaprendizaje. Lanzamiento del "Diagnóstico Cognitivo" gamificado para la nueva generación (Onboarding).</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-1 bg-gray-300 w-4 h-4 rounded-full border-4 border-white"></div>
+                        <h3 class="font-bold text-lg text-gray-900">Año 2: Escalamiento e Investigación</h3>
+                        <p class="text-sm text-gray-600 mt-1">Despliegue del "Experiential Impact Lab" como Capstone obligatorio. Recolección de data para publicación (SoTL) y envío a premios internacionales (Ej. AACSB Innovations).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impact Check Chart -->
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Impact Check (KPIs)</h2>
+                <p class="text-gray-600 text-sm mb-6">Proyección del impacto del rediseño disruptivo vs. el modelo tradicional online.</p>
+                <div class="chart-container">
+                    <canvas id="impactChart"></canvas>
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-4 text-sm text-gray-700">
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="font-bold text-teal-700 block">Métricas Cualitativas</span>
+                        NPS del Alumno, Engagement Rate (completitud de micro-módulos).
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="font-bold text-teal-700 block">Métricas Estratégicas</span>
+                        Publicaciones EdTech, Profesores capacitados en LXD/IA.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm">
+        <p>© 2026 LXD Strategy Consultant Dashboard. Diseño Exclusivo para Innovación Curricular MBA.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. Datos del Benchmarking
+        const benchmarkingData = [
+            { region: "USA", pais: "USA", uni: "Quantic School of Business", formato: "Mobile-First App / Cohort-based", ventaja: "Red hiperconectada global (Elite network). Gamificación extrema sin clases en vivo obligatorias.", experiencias: "Lecciones interactivas cortas ('bite-sized'). Feedback instantáneo del software. Peer-evaluations rigurosas. Eventos físicos opcionales hiper-exclusivos en ciudades clave." },
+            { region: "USA", pais: "USA", uni: "UIUC (iMBA Gies)", formato: "Stackable / Coursera based", ventaja: "Escalabilidad masiva con alto engagement en vivo. Muy accesible económicamente.", experiencias: "Estructura modular: MOOCs (asíncrono) + High-engagement live sessions. Posibilidad de probar cursos antes de inscribirse al programa formal." },
+            { region: "Europa", pais: "España", uni: "IE Business School", formato: "Liquid Learning / Blended opcional", ventaja: "Personalización del entorno de aprendizaje (físico/digital indistinto). Uso de VR.", experiencias: "Casos de estudio inmersivos en Realidad Virtual. Uso de avatares para simulaciones de negociación. Campus metaverso propio para networking social virtual." },
+            { region: "Europa", pais: "UK", uni: "Imperial College London", formato: "Online Global / Plataforma Propia", ventaja: "Uso de plataforma in-house ('The Hub') impulsada por Machine Learning.", experiencias: "La plataforma detecta si el alumno se está rezagando y ajusta el contenido. Sesiones de tutoría con IA. Proyectos grupales enfocados en innovación tecnológica con empresas europeas." },
+            { region: "LatAm", pais: "México/LatAm", uni: "TEC/EGADE (Current Baseline/Market)", formato: "Tradicional Online / Sincrónico-Asincrónico", ventaja: "Prestigio regional, fuerte red de egresados locales.", experiencias: "Clases vía Zoom (oportunidad de mejora contra Zoom-fatigue). Casos de estudio de Harvard clásicos. Foros de discusión en Canvas/Blackboard. *Oportunidad masiva para disrupción hacia modelos LXD/AI.*" },
+            { region: "Asia/Australia", pais: "Australia", uni: "AGSM UNSW", formato: "Fully Online (AGSM MBAx)", ventaja: "Enfoque en especializaciones tecnológicas e impacto social. Alta flexibilidad.", experiencias: "Inmersiones virtuales usando tecnología holográfica en pilotos. Currículum altamente adaptable donde los alumnos diseñan su camino (Choose your own adventure). Evaluaciones basadas en portafolios de proyectos vivos." },
+            { region: "USA", pais: "USA", uni: "Kelley School of Business", formato: "Online Experiential", ventaja: "Programa AGILE: Énfasis masivo en experiencia práctica internacional virtual.", experiencias: "Consultoría global virtual: equipos online resuelven problemas reales para corporativos en mercados emergentes. Uso intensivo de simuladores de negocios dinámicos." }
+        ];
+
+        // 2. Funcionalidad de Filtrado y Renderizado de Tabla
+        const tableBody = document.getElementById('benchmarkingTableBody');
+        const filterSelect = document.getElementById('regionFilter');
+
+        function renderTable(data) {
+            tableBody.innerHTML = '';
+            data.forEach((row, index) => {
+                const tr = document.createElement('tr');
+                tr.className = index % 2 === 0 ? 'bg-white' : 'bg-gray-50 hover:bg-teal-50 transition-colors';
+                tr.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${row.region} <br><span class="text-xs text-gray-500">${row.pais}</span></td>
+                    <td class="px-6 py-4 text-sm text-gray-800 font-bold">${row.uni}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600"><strong>Formato:</strong> ${row.formato}<br><br><strong>Ventaja:</strong> ${row.ventaja}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">${row.experiencias}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // Render inicial
+        renderTable(benchmarkingData);
+
+        // Evento de filtro
+        filterSelect.addEventListener('change', (e) => {
+            const selectedRegion = e.target.value;
+            if (selectedRegion === 'Todos') {
+                renderTable(benchmarkingData);
+            } else {
+                const filteredData = benchmarkingData.filter(item => item.region.includes(selectedRegion));
+                renderTable(filteredData);
+            }
+        });
+
+        // 3. Funcionalidad de Tabs (Student Journey)
+        function openTab(tabId) {
+            // Esconder todo el contenido
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+
+            // Quitar estilos activos de todos los botones
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active', 'border-b-2', 'border-teal-400', 'text-teal-400', 'font-bold');
+                btn.classList.add('text-teal-300');
+            });
+
+            // Mostrar contenido seleccionado
+            const selectedContent = document.getElementById(tabId);
+            selectedContent.classList.remove('hidden');
+            selectedContent.classList.add('block');
+
+            // Añadir estilos activos al botón clickeado
+            const clickedBtnId = 'btn-' + tabId.split('-')[1];
+            const activeBtn = document.getElementById(clickedBtnId);
+            activeBtn.classList.remove('text-teal-300');
+            activeBtn.classList.add('active', 'border-b-2', 'border-teal-400', 'text-teal-400', 'font-bold');
+        }
+
+        // 4. Configuración de Chart.js (Radar Chart para Impact Check)
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('impactChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Personalización del Aprendizaje', 
+                        'Aplicación Práctica (Real-world)', 
+                        'Engagement / Networking Online', 
+                        'Flexibilidad / Modularidad', 
+                        'Innovación Tecnológica (IA/VR)'
+                    ],
+                    datasets: [{
+                        label: 'MBA Tradicional Online',
+                        data: [40, 60, 30, 70, 20],
+                        fill: true,
+                        backgroundColor: 'rgba(156, 163, 175, 0.2)', // Gray
+                        borderColor: 'rgb(156, 163, 175)',
+                        pointBackgroundColor: 'rgb(156, 163, 175)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(156, 163, 175)'
+                    }, {
+                        label: 'Disruptive LXD Model (Propuesto)',
+                        data: [90, 85, 80, 95, 90],
+                        fill: true,
+                        backgroundColor: 'rgba(15, 118, 110, 0.4)', // Teal
+                        borderColor: 'rgb(15, 118, 110)',
+                        pointBackgroundColor: 'rgb(15, 118, 110)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(15, 118, 110)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // Critical for custom container sizing
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Inter', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    // Label wrapping logic implicitly handled by Chart.js, but forcing clean text
+                                    return context.dataset.label + ': ' + context.formattedValue + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(0,0,0,0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(0,0,0,0.05)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    size: 11
+                                },
+                                callback: function(label) {
+                                    // 16-char wrapping logic as requested (simple implementation for Radar point labels)
+                                    if(label.length > 16) {
+                                        let words = label.split(' ');
+                                        let lines = [];
+                                        let currentLine = '';
+                                        words.forEach(word => {
+                                            if((currentLine + word).length > 16) {
+                                                lines.push(currentLine.trim());
+                                                currentLine = word + ' ';
+                                            } else {
+                                                currentLine += word + ' ';
+                                            }
+                                        });
+                                        lines.push(currentLine.trim());
+                                        return lines;
+                                    }
+                                    return label;
+                                }
+                            },
+                            ticks: {
+                                min: 0,
+                                max: 100,
+                                stepSize: 20,
+                                display: false // Hide numbers for cleaner look
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
